@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#fff7e8">
+<title>The Light of Hope — English Adventure</title>
+<style>
+:root{--ink:#243247;--muted:#64748b;--paper:#fffdf8;--cream:#fff4df;--orange:#f28b30;--orange2:#ffb454;--blue:#dff2ff;--green:#dff5e6;--pink:#ffe5e8;--line:#e8dfd0;--shadow:0 8px 24px #49351b12}
+*{box-sizing:border-box}body{margin:0;background:#fff8ec;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:12px 18px;font-weight:750;background:var(--orange);color:#fff;box-shadow:0 3px 0 #ce6c1d}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #ce6c1d}button.secondary{background:#e6f2fb;color:#24445f;box-shadow:0 3px 0 #b9d6e9}button.soft{background:#f4ead9;color:#59452e;box-shadow:0 3px 0 #e0d1b9}button:disabled{opacity:.45;cursor:not-allowed}
+header{background:linear-gradient(120deg,#fff0d3,#e8f6ff);padding:20px 16px 16px;border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(1.5rem,4vw,2.25rem);margin:0;color:#9a4d12}header p{margin:5px 0;color:#5d6674}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pill{background:#fff;border:1px solid #eadcc6;border-radius:99px;padding:7px 12px;font-weight:750;font-size:.92rem}
+.progress{height:9px;background:#f0e5d5;border-radius:20px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:linear-gradient(90deg,#f28b30,#ffbf69);transition:width .3s}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,4vw,26px);box-shadow:var(--shadow);margin-bottom:16px}
+.hidden{display:none!important}.welcome{text-align:center;padding:28px 18px}.hero{font-size:3.5rem}.welcome h2{font-size:1.7rem;margin:8px 0}.welcome p{max-width:620px;margin:8px auto 18px;color:#5d6674}
+.stagegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:16px}.stage{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:none;text-align:left;padding:13px;border-radius:16px}.stage small{display:block;color:var(--muted);font-weight:500}.stage.done{background:#e8f7eb;border-color:#a8d9b4}.stage.current{outline:3px solid #ffd39d}
+h2{margin:0 0 10px;font-size:1.45rem}h3{margin:14px 0 8px}.sub{color:var(--muted);margin-top:0}
+.question{font-size:1.08rem;font-weight:700;margin:10px 0}.options{display:grid;gap:9px;margin:12px 0}.opt{width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}.opt.selected{border-color:var(--orange);background:#fff3e4}.opt.correct{border-color:#55a86a;background:#e8f7eb}.opt.wrong{border-color:#e18a8a;background:#fff0f0}
+.feedback{border-radius:13px;padding:10px 13px;margin:12px 0;font-weight:650}.good{background:var(--green);color:#225c35}.try{background:#fff0d9;color:#744512}.hint{font-size:.93rem;color:#657185;margin:7px 0}
+input[type=text],textarea{width:100%;border:2px solid #e5dccd;border-radius:13px;padding:12px;background:#fff;color:var(--ink);outline:none}input:focus,textarea:focus{border-color:#efa04e}textarea{min-height:82px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.wordbank{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.word{background:#fff1dc;border:1px solid #f2d4a8;border-radius:12px;padding:7px 10px;color:#76410f;font-weight:800;cursor:pointer}.word span{font-size:.78rem;font-weight:500;color:#9a6a39}
+.readbox{background:#f5faff;border:1px solid #dcebf5;border-radius:16px;padding:14px;margin:12px 0}.storypara{margin:10px 0}.storypara strong{color:#a65316}
+.mini{font-size:.88rem;color:var(--muted)}.stagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{background:#ffeed6;color:#8a4b13;padding:5px 10px;border-radius:30px;font-weight:800;font-size:.82rem}
+.end{text-align:center}.bigscore{font-size:3rem;font-weight:900;color:#b45d16}.divider{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:520px){.topline{align-items:flex-start}.actions button{flex:1}.panel{border-radius:17px}.stagegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="topline"><div><h1>☀️ The Light of Hope</h1><p>English Adventure • Read, think, practise and shine!</p></div><button class="secondary" onclick="speak('Welcome to The Light of Hope English Adventure. Choose a stage and learn step by step.')">🔊 Listen</button></div>
+ <div class="stats"><span class="pill">⭐ Score: <b id="score">0</b></span><span class="pill">🏅 Stage: <b id="stageNo">0</b>/8</span><span class="pill">🎯 Correct: <b id="correctCount">0</b></span></div>
+ <div class="progress"><div class="bar" id="progress"></div></div>
+</div></header>
+<main>
+<section id="home" class="panel welcome">
+ <div class="hero">💡📚</div><h2>Ready to help Salma?</h2>
+ <p>Play eight stages. Listen to words, answer questions, build sentences and correct your own mistakes. A wrong answer is not the end — try again!</p>
+ <p><b>How to play:</b> Press 🔊 to hear. Choose or write your answer. Press Check, read the hint, correct your answer, then press Next.</p>
+ <button onclick="startGame()">🚀 Start the adventure</button>
+ <div class="stagegrid" id="stageGrid"></div>
+ <p class="mini">Your score is saved while this page stays open. You can return Home at any time.</p>
+</section>
+
+<section id="game" class="panel hidden">
+ <div class="stagehead"><span class="tag" id="stageTag">STAGE 1</span><button class="soft" onclick="goHome()">⌂ Home</button></div>
+ <h2 id="stageTitle"></h2><p class="sub" id="stageIntro"></p>
+ <div id="taskArea"></div>
+ <div id="feedback" aria-live="polite"></div>
+ <div class="actions"><button class="secondary" onclick="readCurrent()">🔊 Listen</button><button id="checkBtn" onclick="checkAnswer()">Check ✓</button><button id="nextBtn" class="soft" onclick="nextTask()" disabled>Next ➜</button></div>
+ <p class="mini" id="taskCounter"></p>
+</section>
+
+<section id="finish" class="panel end hidden">
+ <div class="hero">🏆✨</div><h2>You completed the adventure!</h2><div class="bigscore" id="finalScore">0</div>
+ <p id="finishMessage">Wonderful work!</p><p id="finishDetail"></p>
+ <button onclick="restart()">↻ Play again</button> <button class="secondary" onclick="goHome()">⌂ Home</button>
+</section>
+</main>
+<script>
+const stages=[
+{title:"Reading Comprehension",intro:"Read the story and answer in complete sentences or choose the best answer.",tasks:[
+{type:"story",q:"Read the story. You can tap any highlighted word to hear it.",story:true},
+{q:"Why did the mountain village lose its electricity for hours during winter?",opts:["Heavy clouds covered the sky.","The village had no school.","The solar panels were broken."],a:0,h:"Look at the first paragraph. What covered the sky?"},
+{q:"What problem did Salma face while doing her science homework at night?",opts:["She could not find her books.","There was no electricity, so she had to work by candlelight.","Her lamp was too bright."],a:1,h:"She was trying to study after sunset."},
+{q:"According to paragraph two, how did Salma find out that solar energy works?",opts:["She watched a television show.","She asked her friend.","She borrowed books from the school library and researched solar energy."],a:2,h:"Find the sentence about the books she borrowed."},
+{q:"What did Salma do after her first attempt failed?",opts:["She gave up.","She examined her model carefully and tried again.","She bought a new lamp."],a:1,h:"She did not give up. What did she examine?"},
+{q:"How did the local engineer help Salma?",opts:["He guided her to develop a larger version and improve the design.","He gave her homework.","He took her model away."],a:0,h:"Look at paragraph four: the engineer offered to guide her."},
+{q:"What happened after the engineer and Salma improved the design?",opts:["They installed solar-powered lamps outside the village school.","They closed the school.","They sold the batteries."],a:0,h:"Look for the words “installed solar-powered lamps”."},
+{q:"What lesson did Salma teach you? Choose the best idea.",opts:["Never try something difficult.","Knowledge is valuable when we put it into practice, and we should not give up.","Only engineers can invent things."],a:1,h:"Think about her experiments and what she learned."}
+]},
+{title:"Your Opinion",intro:"Think about the story. There can be different good answers, but explain your idea clearly.",tasks:[
+{type:"write",q:"What lesson did Salma teach you? Explain your answer in 2 or 3 sentences.",placeholder:"Salma taught me that ...",check:"opinion",h:"Explain what Salma's experience teaches us. You may write about patience, courage, curiosity or using knowledge."},
+{type:"write",q:"Do you think Salma was right to try again after her first attempt failed? Why?",placeholder:"Yes, I think ... because ...",check:"opinion",h:"Give your opinion and a reason. Use because to explain why."},
+{type:"write",q:"If you could invent something to help your school or village, what would it be?",placeholder:"I would invent ... because ...",check:"opinion",h:"Write your idea and explain how it could help people."}
+]},
+{title:"Vocabulary — Correct Word",intro:"Tap a word to hear its pronunciation and meaning. Then use it in a sentence.",tasks:[
+{type:"vocab",word:"struggled",meaning:"had difficulty doing something; tried hard",ar:"واجه صعوبة / كافح",example:"The students struggled to finish their homework.",q:"Families ______ to finish their daily tasks.",a:"struggled",h:"The sentence means the families had difficulty."},
+{type:"vocab",word:"fascinated",meaning:"very interested in something",ar:"مفتون / شديد الاهتمام",example:"Salma was fascinated by machines.",q:"Maya was ______ by the stars because she wanted to learn about them.",a:"fascinated",h:"She was very interested in the stars."},
+{type:"vocab",word:"examine",meaning:"look at something carefully",ar:"يفحص / يتفحّص",example:"Salma examined her model carefully.",q:"The doctor will ______ the patient's arm.",a:"examine",h:"A doctor looks at the arm carefully."},
+{type:"vocab",word:"invention",meaning:"a new thing or device that someone creates",ar:"اختراع",example:"The telephone was an important invention.",q:"The telephone was an important ______ that changed communication.",a:"invention",h:"A thing created for the first time can be an invention."},
+{type:"vocab",word:"attempt",meaning:"an effort or try to do something",ar:"محاولة",example:"Her first attempt failed, but she tried again.",q:"My first ______ was not successful, so I tried again.",a:"attempt",h:"An attempt means a try."},
+{type:"word",q:"Choose the word that means “look at something carefully.”",opts:["attempt","examine","struggled"],a:1,h:"It begins with ex-."},
+{type:"word",q:"Choose the word that means “a try.”",opts:["fascinated","invention","attempt"],a:2,h:"An ______ can succeed or fail."},
+{type:"word",q:"Choose the word that means “very interested.”",opts:["fascinated","struggled","examine"],a:0,h:"Salma was very interested in machines."}
+]},
+{title:"Character Trait",intro:"A character trait describes what a person is like. Choose a trait and support it with an example.",tasks:[
+{q:"Salma kept trying after her first model failed. Which trait describes her?",opts:["Determined","Careless","Lazy"],a:0,h:"A determined person does not give up easily."},
+{q:"Salma carefully examined the wires and tried again. Which trait fits best?",opts:["Impatient","Patient","Selfish"],a:1,h:"She took time and tried several experiments."},
+{q:"Salma wanted to find a way to help her village. Which trait fits best?",opts:["Helpful","Rude","Uninterested"],a:0,h:"She wanted to solve a problem for others."},
+{type:"write",q:"Choose ONE trait for Salma and write an example from the story that supports your answer.",placeholder:"Salma is ______ because she ______.",check:"trait",h:"Try to include a trait and a real action from the story, such as examining the model or trying again."},
+]},
+{title:"Grammar — Past Simple",intro:"The story happened in the past. Learn the past form, then practise.",tasks:[
+{type:"lesson",q:"Regular verbs usually take -ed in the past. Some verbs are irregular and change their form.",lesson:"borrow → borrowed\nconnect → connected\nattract → attracted\ngather → gathered\nexamine → examined\ntry → tried\nmake → made (irregular)\nhave → had (irregular)\nteach → taught (irregular)\ngive → gave (irregular)\nwrite → wrote (irregular)",h:"Listen to each example. Remember: not every past verb ends in -ed."},
+{q:"Salma ______ books from her school library. (borrow)",opts:["borrow","borrowed","borrows"],a:1,h:"Regular verb: add -ed."},
+{q:"She ______ some wires incorrectly. (connect)",opts:["connected","connects","connecting"],a:0,h:"connect + ed"},
+{q:"After several experiments, she ______ the lamp shine. (make)",opts:["maked","makes","made"],a:2,h:"Make is irregular: make → made."},
+{q:"Her project ______ the attention of an engineer. (attract)",opts:["attracted","attract","attracting"],a:0,h:"attract + ed"},
+{q:"The students ______ outside the school. (gather)",opts:["gather","gathered","gathers"],a:1,h:"gather + ed"},
+{q:"She ______ give up after her first attempt. (not / give up)",opts:["did not","does not","not did"],a:0,h:"Use did not + base verb: did not give up."},
+{q:"The students ______ enough light at their homes. (have)",opts:["haved","had","has"],a:1,h:"Have is irregular: have → had."},
+{q:"The teacher ______ us a lesson about patience. (teach)",opts:["teached","taught","teaches"],a:1,h:"Teach is irregular: teach → taught."},
+{q:"Choose the correct past form of “study”.",opts:["studyed","studied","studies"],a:1,h:"For a consonant + y, change y to i and add -ed."},
+{q:"Choose the correct past form of “go”.",opts:["goed","went","goes"],a:1,h:"Go is irregular."}
+]},
+{title:"Sentence or Fragment?",intro:"A complete sentence has a subject and a verb and expresses a complete thought.",tasks:[
+{type:"lesson",q:"Find the subject and the verb.",lesson:"Salma built a small model.\nSubject = Salma (who?)\nVerb = built (what did she do?)\nA fragment is not a complete sentence. It may be missing a subject, a verb, or a complete thought.",h:"Ask: Who or what is the sentence about? What did the subject do?"},
+{q:"Because the village lost its electricity.",opts:["Complete sentence","Fragment"],a:1,h:"Because makes us wait for more information. The thought is not complete."},
+{q:"Salma built a small model.",opts:["Complete sentence","Fragment"],a:0,h:"Subject: Salma. Verb: built. It is a complete thought."},
+{q:"Using books from the school library.",opts:["Complete sentence","Fragment"],a:1,h:"Who was using the books? There is no clear subject and complete thought."},
+{q:"The engineer helped her improve the design.",opts:["Complete sentence","Fragment"],a:0,h:"Subject: The engineer. Verb: helped."},
+{q:"Whenever heavy clouds covered the sky.",opts:["Complete sentence","Fragment"],a:1,h:"Whenever introduces an incomplete idea. What happened whenever clouds covered the sky?"},
+{q:"In the garden.",opts:["Complete sentence","Fragment"],a:1,h:"This is only a place. It has no subject and verb."},
+{q:"The students gathered outside the school.",opts:["Complete sentence","Fragment"],a:0,h:"Subject: The students. Verb: gathered."},
+{type:"write",q:"Write a complete sentence using the words “in the garden”.",placeholder:"Write your sentence here...",check:"complete",h:"Include a subject and a verb. Example structure: Someone + did something + in the garden."}
+]},
+{title:"Build a Complete Sentence",intro:"Turn each fragment into a complete sentence. Your answer is not shown when you make a mistake — use the hint and try again.",tasks:[
+{type:"write",q:"Complete this idea: Because the weather was very cold ...",placeholder:"Because the weather was very cold, ...",check:"because",h:"Add a main clause. What did someone do because it was cold?"},
+{type:"write",q:"Write a complete sentence using: in the garden",placeholder:"Write a complete sentence...",check:"complete",h:"Who was in the garden? What did that person do?"},
+{type:"write",q:"Complete this idea: After finishing her homework ...",placeholder:"After finishing her homework, ...",check:"after",h:"Add who did something next. Start with a subject and a verb."},
+{type:"write",q:"Write a sentence with a subject and a verb about Salma's invention.",placeholder:"Salma ...",check:"complete",h:"Start with “Salma” and add an action verb."},
+{type:"write",q:"Write a sentence using the word “attempt”.",placeholder:"My first attempt ...",check:"complete",h:"Your sentence needs a subject and a verb."}
+]},
+{title:"Run-on Sentences & Conjunctions",intro:"A run-on sentence joins two complete thoughts without correct punctuation. Use a period or a conjunction.",tasks:[
+{type:"lesson",q:"Meet the coordinating conjunctions: FANBOYS",lesson:"F — for (reason)\nA — and (addition)\nN — nor (negative choice)\nB — but (contrast)\nO — or (choice)\nY — yet (contrast)\nS — so (result)\n\nExample: The model failed, but Salma tried again.\nExample: She studied hard, so she passed.",h:"Use a comma before a coordinating conjunction when it joins two complete sentences."},
+{type:"write",q:"Rewrite correctly: Salma wanted to help her village she decided to build a solar-powered lamp.",placeholder:"Write the corrected sentence...",check:"runon1",h:"There are two complete thoughts. Use a period, or use so / and with a comma."},
+{type:"write",q:"Rewrite correctly: The first model did not work Salma did not give up.",placeholder:"Write the corrected sentence...",check:"runon2",h:"Show contrast with but, or make two sentences with a period."},
+{type:"write",q:"Join with a suitable conjunction (and / but / for / or / so): She wanted to travel abroad. She didn't have enough money.",placeholder:"She wanted to travel abroad, ...",check:"but",h:"The second idea contrasts with the first. Which conjunction shows contrast?"},
+{type:"write",q:"Join with a suitable conjunction (and / but / for / or / so): She studied hard. She achieved excellent results.",placeholder:"She studied hard, ...",check:"so",h:"The second idea is the result of the first."},
+{type:"write",q:"Join with a suitable conjunction (and / but / for / or / so): The students worked hard. They completed the project successfully.",placeholder:"The students worked hard, ...",check:"and",h:"These ideas add information. You may use and or so."},
+{type:"write",q:"Join with a suitable conjunction (and / but / for / or / so): My mother prepared dinner. She cleaned the kitchen.",placeholder:"My mother prepared dinner, ...",check:"and",h:"These actions are added together."},
+{type:"write",q:"Choose the best conjunction: It was getting dark, ______ the students turned on the solar lamps.",opts:["so","but","or"],a:0,h:"The second clause is the result of the first."},
+{type:"write",q:"Choose the best conjunction: Salma was tired, ______ she continued working.",opts:["so","but","for"],a:1,h:"The ideas show contrast."}
+]}
+];
+const vocabDefs={
+struggled:"struggled. Had difficulty doing something; tried hard. Arabic: واجه صعوبة أو كافح.",
+fascinated:"fascinated. Very interested in something. Arabic: مفتون أو شديد الاهتمام.",
+examine:"examine. Look at something carefully. Arabic: يفحص أو يتفحّص.",
+invention:"invention. A new thing or device that someone creates. Arabic: اختراع.",
+attempt:"attempt. An effort or try to do something. Arabic: محاولة."
+};
+let stage=0,task=0,score=0,correct=0,answered=false,stageDone=[],currentSpeech="";
+const $=id=>document.getElementById(id);
+function speak(text){if(!('speechSynthesis'in window)){alert("Audio is not supported by this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.86;u.pitch=1;speechSynthesis.speak(u)}
+function startGame(){stage=0;task=0;score=0;correct=0;stageDone=[];updateStats();$('home').classList.add('hidden');$('finish').classList.add('hidden');$('game').classList.remove('hidden');render()}
+function goHome(){$('game').classList.add('hidden');$('finish').classList.add('hidden');$('home').classList.remove('hidden');renderGrid()}
+function updateStats(){$('score').textContent=score;$('correctCount').textContent=correct;$('stageNo').textContent=stageDone.length;$('progress').style.width=(stageDone.length/stages.length*100)+'%'}
+function renderGrid(){$('stageGrid').innerHTML=stages.map((s,i)=>`<button class="stage ${stageDone.includes(i)?'done':''}" onclick="jumpStage(${i})">${stageDone.includes(i)?'✅':'🔸'} ${i+1}. ${s.title}<small>${stageDone.includes(i)?'Completed':'Practice stage'}</small></button>`).join('')}
+function jumpStage(i){stage=i;task=0;$('home').classList.add('hidden');$('finish').classList.add('hidden');$('game').classList.remove('hidden');render()}
+function render(){answered=false;const s=stages[stage],t=s.tasks[task];$('stageTag').textContent=`STAGE ${stage+1} / ${stages.length}`;$('stageTitle').textContent=s.title;$('stageIntro').textContent=s.intro;$('feedback').innerHTML='';$('nextBtn').disabled=true;$('checkBtn').disabled=false;$('taskCounter').textContent=`Activity ${task+1} of ${s.tasks.length}`;currentSpeech=t.q||s.title;
+let out='';
+if(t.story){out=`<div class="readbox"><h3>📖 The Light of Hope</h3>
+<p class="storypara">In a mountain village, winter often brought long nights. Whenever <span class="word" onclick="speak('heavy clouds')">heavy clouds</span> covered the sky, the small village lost its electricity for hours. Families <span class="word" onclick="speak(vocabDefs.struggled)">struggled</span> to finish their daily tasks, and students found it difficult to study after sunset.</p>
+<p class="storypara">Among the villagers was a fourteen-year-old girl named Salma, who was <span class="word" onclick="speak(vocabDefs.fascinated)">fascinated</span> by machines and how they worked. One evening, while trying to complete her science homework by candlelight, she wondered whether there was a way to use sunlight to provide light at night. She knew that the village received plenty of sunshine during the day, but nobody had thought of turning it into a useful source of energy.</p>
+<p class="storypara">The next morning, Salma began researching solar energy using books she had borrowed from her school library. She discovered that solar panels could collect energy from sunlight and store it in batteries. Excited by this discovery, she decided to build a small model of her own. She collected an old battery, wires, a tiny solar panel, and a broken lamp from her father's workshop.</p>
+<p class="storypara">Her first <span class="word" onclick="speak(vocabDefs.attempt)">attempt</span> failed because she had connected some of the wires incorrectly. Instead of giving up, Salma carefully <span class="word" onclick="speak(vocabDefs.examine)">examined</span> her model and tried again. After several experiments, she finally made the lamp shine. Although it wasn't powerful enough to light an entire room, it proved her idea could work.</p>
+<p class="storypara">Salma presented her <span class="word" onclick="speak(vocabDefs.invention)">invention</span> at the school's science exhibition. Her project attracted the attention of a local engineer, who offered to guide her in developing a larger version. Together, they improved the design and installed solar-powered lamps outside the village school. Soon, students could gather there in the evening to read and complete their homework, even when the electricity went out.</p>
+<p class="storypara">Salma's invention did more than provide light; it gave the villagers a new way of thinking about their problems. She learned that knowledge becomes valuable when people put it into practice. Most importantly, she discovered that great achievements often begin with a simple question, a curious mind, and the courage to take the first step.</p>
+<p class="mini">Tap the highlighted vocabulary words to hear them.</p></div><button class="secondary" onclick="speak(document.querySelector('.readbox').innerText)">🔊 Read the whole story</button>`}
+else if(t.type==='vocab'){out=`<div class="readbox"><div class="wordbank"><button class="word" onclick="speak(vocabDefs['${t.word}'])">🔊 ${t.word}</button></div><p><b>Meaning:</b> ${t.meaning}</p><p><b>بالعربية:</b> ${t.ar}</p><p><b>Example:</b> <i>${t.example}</i></p></div><p class="question">${t.q}</p><input id="answer" type="text" autocomplete="off" placeholder="Type the missing word..." onkeydown="if(event.key==='Enter')checkAnswer()">`}
+else if(t.type==='lesson'){out=`<div class="readbox"><p style="white-space:pre-line;font-weight:700">${t.lesson}</p></div>`}
+else if(t.type==='write'){out=`<p class="question">${t.q}</p>${t.opts?options(t):`<textarea id="answer" placeholder="${t.placeholder||'Write your answer...'}"></textarea><p class="hint">✏️ Write your own answer. You can edit it after checking.</p>`}`}
+else if(t.opts){out=`<p class="question">${t.q}</p>${options(t)}`}
+else if(t.type==='word'){out=`<p class="question">${t.q}</p>${options(t)}`}
+$('taskArea').innerHTML=out;
+}
+function options(t){return `<div class="options">${t.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="selectOpt(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>`}
+function selectOpt(i){if(answered)return;document.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));$('opt'+i).classList.add('selected');$('taskArea').dataset.choice=i}
+function readCurrent(){const t=stages[stage].tasks[task];let txt=t.q||'';if(t.type==='vocab')txt+=` ${t.word}. ${t.meaning}. ${t.example}`;if(t.type==='lesson')txt=t.lesson;if(t.story)txt="The Light of Hope. Read the story on the screen.";speak(txt)}
+function checkAnswer(){if(answered)return;const t=stages[stage].tasks[task];let ok=false,has=false;
+if(t.opts){const choice=$('taskArea').dataset.choice;if(choice!==undefined){has=true;ok=Number(choice)===t.a}}
+else if(t.type==='vocab'){let v=$('answer').value.trim();has=!!v;ok=v.toLowerCase().replace(/[.!?]/g,'')===t.a}
+else if(t.type==='write'){let v=$('answer')?.value.trim()||'';has=!!v;if(!has){showFeedback(false,"Write something first, then check again.");return}ok=validateWrite(v,t.check)}
+else if(t.type==='lesson'||t.story){ok=true;has=true}
+if(!has){showFeedback(false,"Choose an answer or write something first. You can do it!");return}
+if(ok){answered=true;score+=10;correct++;$('nextBtn').disabled=false;$('checkBtn').disabled=true;showFeedback(true,"Great work! Your answer is correct. ⭐");}
+else{showFeedback(false,t.h||"Read the question again. Try a different answer.");}
+updateStats()}
+function validateWrite(v,kind){let x=v.toLowerCase().trim();let words=x.match(/[a-z']+/g)||[];let hasSubject=words.some(w=>['i','we','they','he','she','it','salma','students','teacher','mother','engineer','weather','children','people','sun','lamp','model','my'].includes(w));let hasVerb=words.some(w=>['am','is','are','was','were','be','been','have','has','had','do','does','did','try','tried','made','make','built','build','worked','work','studied','study','went','go','helped','help','shone','shine','gathered','gather','read','reads','finished','finish','continued','continue','decided','decide','wanted','want','put','learned','learn','failed','fail','turned','turn','played','play','cleaned','clean','prepared','prepare','looked','look','ran','run','lived','live','sat','sit','walked','walk','grew','grow','grew','gave','give','started','start','became','become'].includes(w)); 
+if(kind==='trait')return words.length>=7&&/(determined|patient|helpful|curious|creative|brave|hardworking|kind)/.test(x)&&/(because|when|after|examined|tried|again|help|model|village|experiment)/.test(x);
+if(kind==='opinion')return words.length>=7&&/(learn|learned|should|important|practice|give up|try|knowledge|courage)/.test(x);
+if(kind==='because')return x.includes('because')&&words.length>=7&&hasSubject&&hasVerb&&!x.endsWith('because') ;
+if(kind==='after')return x.includes('after')&&words.length>=7&&hasSubject&&hasVerb;
+if(kind==='but')return x.includes('but')&&words.length>=8&&x.includes(',');
+if(kind==='so')return x.includes('so')&&words.length>=8;
+if(kind==='and')return x.includes('and')&&words.length>=8;
+if(kind==='runon1')return words.length>=10&&(/[.!?]/.test(v)||x.includes(', so')||x.includes(', and')||x.includes(', because'));
+if(kind==='runon2')return words.length>=8&&(/[.!?]/.test(v)||x.includes(', but')||x.includes(', and'));
+if(kind==='complete')return words.length>=4&&hasSubject&&hasVerb&&/[.!?]$/.test(v);
+return words.length>=5&&hasSubject&&hasVerb}
+function showFeedback(ok,msg){$('feedback').innerHTML=`<div class="feedback ${ok?'good':'try'}">${ok?'✅':'💡'} ${msg}</div>`}
+function nextTask(){const s=stages[stage];if(task<s.tasks.length-1){task++;render();return}stageDone.push(stage);updateStats();if(stage<stages.length-1){stage++;task=0;render();}else finishGame()}
+function finishGame(){$('game').classList.add('hidden');$('finish').classList.remove('hidden');$('finalScore').textContent=score+' points';$('finishMessage').textContent=score>=500?'Amazing! You are an English star!':score>=300?'Very good! Keep practising and you will shine!':'Good effort! Every attempt helps you learn.';$('finishDetail').textContent=`You answered ${correct} activities correctly and completed all 9 stages.`}
+function restart(){startGame()}
+renderGrid();
+</script>
+</body></html>
